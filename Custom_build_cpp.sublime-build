@@ -1,0 +1,16 @@
+{
+    "cmd": ["g++", "${file}", "-o", "${file_base_name}.exe", "-static", "-static-libgcc", "-static-libstdc++", "-lsqlite3", "-Wall", "-std=c++17"],
+    "file_regex": "^(..[^:]*):([0-9]+):?([0-9]+)?:? (.+)$",
+    "working_dir": "${file_path}",
+    "selector": "source.c, source.c++",
+    "shell": true,
+
+    "variants": [
+        {
+            "name": "Make bat File",
+            "shell_cmd": "cmd /C \"echo g++ ${file_base_name}.cpp -o ${file_base_name}.exe -lglu32 -lfreeglut -lopengl32 > \"${file_path}/${file_base_name}.bat\" & echo ${file_base_name}.exe >> \"${file_path}/${file_base_name}.bat\" & echo pause >> \"${file_path}/${file_base_name}.bat\"",
+            "shell": true,
+            "working_dir": "${file_path}"
+        },
+    ]
+}
