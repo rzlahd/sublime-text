@@ -1,0 +1,45 @@
+<snippet>
+    <content>
+<![CDATA[
+// Plugin Sha Vector Do not Remove this Line
+#ifndef ${1:NameFileClass}_H // Include guard to prevent multiple inclusions Use Capital Word
+#define ${1:NameFileClass}_H
+
+#include <iostream> // Required for TSL C++
+#include <string> // Required for std::string
+
+
+class ${2:NameClass} {
+
+    public: // Public members are accessible from outside the class
+        // Constructor: Used to create and initialize Book objects
+        // Overloaded constructor with different parameters
+        // Example ${2:NameClass}(const std::string& title, const std::string& author, const std::string& isbn, int year);
+        ${2:NameClass}(${3:std::string} ${4:NameString});
+
+        // Default constructor (optional, but good practice if you need to create objects without immediate full data)
+        ${2:NameClass}();
+
+        // Destructor declaration
+        ~${2:NameClass}(); // The destructor is named with a tilde (~) followed by the class name
+
+    private: // Private members are accessible only from within the class
+        ${5:/*Code*/}
+};
+
+#endif // ${1:NameFileClass}_H
+
+/* Example 
+main() {
+    Book tempBook("Temporary Title", "Temp Author", "TEMP-ISBN-123", 2022);
+    tempBook.displayBookInfo();
+
+    // 2. Create another Book object using the default constructor
+    Book book2;
+}
+*/
+    ]]></content>
+    <tabTrigger>ClassComplate</tabTrigger>
+    <scope>source.c++, source.cpp, source.c, source.h</scope>
+    <description>Function</description>
+</snippet>
